@@ -5,9 +5,7 @@ Python numbers documentation: https://docs.python.org/3/library/stdtypes.html#nu
 Overview of exchanging currency when travelling: https://www.compareremit.com/money-transfer-tips/guide-to-exchanging-currency-for-overseas-travel/
 """
 
-
-
-def exchange_money(budget, exchange_rate):
+def exchange_money(budget: float, exchange_rate: float) -> float:
     """
     :param budget: float - amount of money you are planning to exchange.
     :param exchange_rate: float - unit value of the foreign currency.
@@ -15,7 +13,7 @@ def exchange_money(budget, exchange_rate):
     """
     return budget / exchange_rate
 
-def get_change(budget, exchanging_value):
+def get_change(budget: float, exchanging_value: float) -> float:
     """
     :param budget: float - amount of money you own.
     :param exchanging_value: float - amount of your money you want to exchange now.
@@ -23,7 +21,7 @@ def get_change(budget, exchanging_value):
     """
     return budget - exchanging_value
 
-def get_value_of_bills(denomination, number_of_bills):
+def get_value_of_bills(denomination: int, number_of_bills: int) -> int:
     """
     :param denomination: int - the value of a bill.
     :param number_of_bills: int - total number of bills.
@@ -31,7 +29,7 @@ def get_value_of_bills(denomination, number_of_bills):
     """
     return denomination * number_of_bills
 
-def get_number_of_bills(amount, denomination):
+def get_number_of_bills(amount: float, denomination: int) -> int:
     """
     :param amount: float - the total starting value.
     :param denomination: int - the value of a single bill.
@@ -39,7 +37,7 @@ def get_number_of_bills(amount, denomination):
     """
     return int(amount / denomination)
 
-def get_leftover_of_bills(amount, denomination):
+def get_leftover_of_bills(amount: float, denomination: int) -> float:
     """
     :param amount: float - the total starting value.
     :param denomination: int - the value of a single bill.
@@ -47,7 +45,7 @@ def get_leftover_of_bills(amount, denomination):
     """
     return amount % denomination
 
-def exchangeable_value(budget, exchange_rate, spread, denomination):
+def exchangeable_value(budget: float, exchange_rate: float, spread: int, denomination: int) -> int:
     """
     :param budget: float - the amount of your money you are planning to exchange.
     :param exchange_rate: float - the unit value of the foreign currency.
