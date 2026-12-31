@@ -1,7 +1,7 @@
 """Functions to help edit essay homework using string manipulation."""
 
 
-def capitalize_title(title):
+def capitalize_title(title: str) -> str:
     """Convert the first letter of each word in the title to uppercase if needed.
 
     Parameters:
@@ -14,7 +14,7 @@ def capitalize_title(title):
     return title.title()
 
 
-def check_sentence_ending(sentence):
+def check_sentence_ending(sentence: str) -> bool:
     """Check the ending of the sentence to verify that a period is present.
 
     Parameters:
@@ -29,7 +29,7 @@ def check_sentence_ending(sentence):
     return False
 
 
-def clean_up_spacing(sentence):
+def clean_up_spacing(sentence: str) -> str:
     """Trim any leading or trailing whitespace from the sentence.
 
     Parameters:
@@ -42,7 +42,7 @@ def clean_up_spacing(sentence):
     return sentence.strip()
 
 
-def replace_word_choice(sentence, old_word, new_word):
+def replace_word_choice(sentence: str, old_word: str, new_word: str) -> str:
     """Replace a word in the provided sentence with a new one.
 
     Parameters:
@@ -55,4 +55,3 @@ def replace_word_choice(sentence, old_word, new_word):
     """
 
     return sentence.replace(old_word, new_word)
-

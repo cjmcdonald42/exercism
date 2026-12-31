@@ -1,7 +1,7 @@
 """Functions for organizing and calculating student exam scores."""
 
 
-def round_scores(student_scores):
+def round_scores(student_scores: list[float]) -> list[int]:
     """Round all provided student scores.
 
     Parameters:
@@ -14,7 +14,7 @@ def round_scores(student_scores):
     return [round(score) for score in student_scores]
 
 
-def count_failed_students(student_scores):
+def count_failed_students(student_scores: list[int]) -> int:
     """Count the number of failing students out of the group provided.
 
     Parameters:
@@ -23,11 +23,14 @@ def count_failed_students(student_scores):
     Returns:
         int: The count of student scores at or below 40.
     """
+    failing_students: int = 0
+    for score in student_scores:
+        if score <= 40:
+            failing_students += 1
+    return failing_students
 
-    pass
 
-
-def above_threshold(student_scores, threshold):
+def above_threshold(student_scores: list[int], threshold: int) -> list[int]:
     """Determine how many of the provided student scores were 'the best' based on the provided threshold.
 
     Parameters:
@@ -37,11 +40,14 @@ def above_threshold(student_scores, threshold):
     Returns:
         list[int]: Integer scores that are at or above the "best" threshold.
     """
+    best_scores = []
+    for score in student_scores:
+        if score >= threshold:
+            best_scores.append(score)
+    return best_scores
 
-    pass
 
-
-def letter_grades(highest):
+def letter_grades(highest: int) -> list[int]:
     """Create a list of grade thresholds based on the provided highest grade.
 
     Parameters:
@@ -58,10 +64,24 @@ def letter_grades(highest):
             86 <= "A" <= 100
     """
 
-    pass
+    # Determine the range for each letter based on the highest score
+    grade_range = round((highest-40)/4)
+
+    grade_thresholds: list[int] = [41]              # D Range will always bottom at 41
+
+    next_threshold = 41 + grade_range               # C Range
+    grade_thresholds.append(round(next_threshold))
+
+    next_threshold += grade_range                   # B Range
+    grade_thresholds.append(round(next_threshold))
+
+    next_threshold += grade_range                   # A range
+    grade_thresholds.append(round(next_threshold))
+
+    return grade_thresholds
 
 
-def student_ranking(student_scores, student_names):
+def student_ranking(student_scores: list[int], student_names: list[str]) -> list[str]:
     """Organize the student's rank, name, and grade information in descending order.
 
     Parameters:
@@ -72,7 +92,11 @@ def student_ranking(student_scores, student_names):
         list[str]: Strings in format ["<rank>. <student name>: <score>"].
     """
 
-    pass
+    class_list: list[str] = []
+    for index, score in enumerate(student_scores):
+        class_list.append(f"{index+1}. {student_names[index]}: {score}")
+
+    return class_list
 
 
 def perfect_score(student_info):
@@ -85,4 +109,9 @@ def perfect_score(student_info):
         list: First `[<student name>, 100]` found OR `[]` if no student score of 100 is found.
     """
 
-    pass
+    for name, score in student_info:
+        perfect_student = []
+        if score == 100:
+            perfect_student = [name, score]
+            return perfect_student
+    return []

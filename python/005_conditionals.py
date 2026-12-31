@@ -1,6 +1,6 @@
 """Functions to prevent a nuclear meltdown."""
 
-def is_criticality_balanced(temperature, neutrons_emitted):
+def is_criticality_balanced(temperature: float, neutrons_emitted: float) -> bool:
     """Verify criticality is balanced.
 
     :param temperature: int or float - temperature value in kelvin.
@@ -17,7 +17,7 @@ def is_criticality_balanced(temperature, neutrons_emitted):
         return True
     return False
 
-def reactor_efficiency(voltage, current, theoretical_max_power):
+def reactor_efficiency(voltage: float, current: float, theoretical_max_power: float) -> str:
     """Assess reactor efficiency zone.
 
     :param voltage: int or float - voltage value.
@@ -48,7 +48,7 @@ def reactor_efficiency(voltage, current, theoretical_max_power):
         return 'red'
     return 'black'
 
-def fail_safe(temperature, neutrons_produced_per_second, threshold):
+def fail_safe(temperature: float, neutrons_produced_per_second: float, threshold: float) -> str :
     """Assess and return status code for the reactor.
 
     :param temperature: int or float - value of the temperature in kelvin.

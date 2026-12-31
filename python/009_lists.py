@@ -3,7 +3,7 @@ Python list documentation: https://docs.python.org/3/tutorial/datastructures.htm
 """
 
 
-def get_rounds(number):
+def get_rounds(number: int) -> list[int]:
     """Create a list containing the current and next two round numbers.
 
     Parameters:
@@ -16,7 +16,7 @@ def get_rounds(number):
     return list(range(number, number + 3))
 
 
-def concatenate_rounds(rounds_1, rounds_2):
+def concatenate_rounds(rounds_1: list[int], rounds_2: list[int]) -> list[int]:
     """Concatenate two lists of round numbers.
 
     Parameters:
@@ -30,7 +30,7 @@ def concatenate_rounds(rounds_1, rounds_2):
     return rounds_1 + rounds_2
 
 
-def list_contains_round(rounds, number):
+def list_contains_round(rounds: list[int], number: int) -> bool:
     """Check if the list of rounds contains the specified number.
 
     Parameters:
@@ -44,7 +44,7 @@ def list_contains_round(rounds, number):
     return number in rounds
 
 
-def card_average(hand):
+def card_average(hand: list[int]) -> float:
     """Calculate and returns the average card value from the list.
 
     Parameters:
@@ -57,7 +57,7 @@ def card_average(hand):
     return sum(hand) / len(hand)
 
 
-def approx_average_is_average(hand):
+def approx_average_is_average(hand: list[int]) -> bool:
     """Return True if the first+last average or the median equals the actual average."""
     actual_avg = sum(hand) / len(hand)
 
@@ -71,7 +71,7 @@ def approx_average_is_average(hand):
     return actual_avg == first_last_avg or actual_avg == median
 
 
-def average_even_is_average_odd(hand):
+def average_even_is_average_odd(hand: list[int]) -> bool:
     # Return True if the average of even-indexed cards equals the average of odd-indexed cards.
     # Slice the list for even indexes (0, 2, 4...) and odd indexes (1, 3, 5...)
     even_cards = hand[0::2]
@@ -84,7 +84,7 @@ def average_even_is_average_odd(hand):
     return even_avg == odd_avg
 
 
-def maybe_double_last(hand):
+def maybe_double_last(hand: list[int]) -> list[int]:
     """If the last card in the hand is a Jack (11), double its value."""
     if hand[-1] == 11:
         hand[-1] = 22  # 11 * 2
